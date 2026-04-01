@@ -20,7 +20,7 @@ while True:
                 if dd > 28 or dd < 1:     raise ValueError
         break
     except:
-        date = input ("You entered it incorrectly. Enter a date in the format of yyyy/mm/dd: ")
+        date_as_list = input ("You entered it incorrectly. Enter a date in the format of yyyy/mm/dd: ")
 
 
 year_rounded_down = (yyyy // 100)
