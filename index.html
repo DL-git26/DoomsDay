@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doomsday Calculator</title>
+<style>
+body{margin:0;height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#1e1e2f,#2a2a40);font-family:'Segoe UI',sans-serif;color:white}
+.container{background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);padding:40px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.5);text-align:center;width:300px}
+h2{margin-bottom:20px}
+input{width:100%;padding:12px;border-radius:10px;border:none;margin-bottom:15px;font-size:16px}
+button{width:100%;padding:12px;border-radius:10px;border:none;background:#6c63ff;color:white;font-size:16px;cursor:pointer;transition:.3s}
+button:hover{background:#5750d4}
+#output{margin-top:20px;font-size:18px}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Doomsday Calculator</h2>
+<input id="dateInput" placeholder="yyyy/mm/dd">
+<button onclick="calculateDay()">Calculate</button>
+<p id="output"></p>
+</div>
+<script>
+function isLeapYear(y){return(y%4===0&&(y%100!==0||y%400===0))}
+function calculateDoomsdayOfMonth(m,l){if(m===1)return l?4:3;if(m===2)return l?29:28;if(m===3)return 14;if(m===4)return 4;if(m===5)return 9;if(m===6)return 6;if(m===7)return 11;if(m===8)return 8;if(m===9)return 5;if(m===10)return 10;if(m===11)return 7;return 12}
+function getOrdinal(d){if(d%100>=11&&d%100<=13)return d+"th";if(d%10===1)return d+"st";if(d%10===2)return d+"nd";if(d%10===3)return d+"rd";return d+"th"}
+function calculateDay(){
+const i=document.getElementById("dateInput").value;
+const o=document.getElementById("output");
+try{
+const p=i.split("/");
+if(p.length!==3)throw"e";
+const y=parseInt(p[0]),m=parseInt(p[1]),d=parseInt(p[2]);
+const l=isLeapYear(y);
+if(m<1||m>12)throw"e";
+const dim=[31,l?29:28,31,30,31,30,31,31,30,31,30,31];
+if(d<1||d>dim[m-1])throw"e";
+const c=Math.floor(y/100);
+let dc;
+if(c%4===1)dc=5;else if(c%4===2)dc=0;else if(c%4===3)dc=3;else dc=2;
+const dy=((y%100)+Math.floor((y%100)/4)+dc)%7;
+const a=calculateDoomsdayOfMonth(m,l);
+const di=((d-a)+dy+7)%7;
+const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+o.textContent=`The day of the week for the ${getOrdinal(d)} of ${months[m-1]} ${y} is ${days[di]}.`;
+}catch{o.textContent="Invalid input. Use yyyy/mm/dd.";}
+}
+</script>
+</body>
+</html>

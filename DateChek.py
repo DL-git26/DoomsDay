@@ -69,6 +69,6 @@ days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Satur
 day = days[day_as_digit]
 
 months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-date = f"{'1st' if days[dd%7] == 1 else '2nd' if days[dd%7] == 2 else '3rd' if days[dd%7] == 3 else str(dd) + 'th'} of {months[mm-1]} {yyyy}"
+date = f"{str(dd) + ('th' if 10 <= dd % 100 <= 13 else 'st' if dd % 10 == 1 else 'nd' if dd % 10 == 2 else 'rd' if dd % 10 == 3 else 'th')} of {months[mm-1]} {yyyy}"
 
 print (f"The day of the week for the {date} is {day}.")
