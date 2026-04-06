@@ -3,15 +3,70 @@
 <head>
 <title>Doomsday Calculator</title>
 <style>
-body{margin:0;height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#1e1e2f,#2a2a40);font-family:'Segoe UI',sans-serif;color:white}
-.container{background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);padding:40px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.5);text-align:center;width:300px}
-h2{margin-bottom:20px}
-input{width:100%;padding:12px;border-radius:10px;border:none;margin-bottom:15px;font-size:16px}
-button{width:100%;padding:12px;border-radius:10px;border:none;background:#6c63ff;color:white;font-size:16px;cursor:pointer;transition:.3s}
-button:hover{background:#5750d4}
-#output{margin-top:20px;font-size:18px}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f2027, #2c5364, #00c9a7);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+.container {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    text-align: center;
+    width: 320px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 15px;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #00c9a7, #007cf0);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+#output {
+    margin-top: 20px;
+    font-size: 18px;
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 <h2>Doomsday Calculator</h2>
@@ -19,6 +74,7 @@ button:hover{background:#5750d4}
 <button onclick="calculateDay()">Calculate</button>
 <p id="output"></p>
 </div>
+
 <script>
 function isLeapYear(y){return(y%4===0&&(y%100!==0||y%400===0))}
 function calculateDoomsdayOfMonth(m,l){if(m===1)return l?4:3;if(m===2)return l?29:28;if(m===3)return 14;if(m===4)return 4;if(m===5)return 9;if(m===6)return 6;if(m===7)return 11;if(m===8)return 8;if(m===9)return 5;if(m===10)return 10;if(m===11)return 7;return 12}
